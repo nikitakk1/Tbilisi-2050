@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tbilisi 2050 | AI Smart City</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>Tbilisi <span>2050</span></h2>
+            <p>AI SMART CITY</p>
+        </div>
+
+        <nav>
+            <a href="#dashboard" class="active">◈ მიმოხილვა</a>
+            <a href="#city-map">◈ ქალაქის რუკა</a>
+            <a href="#traffic">◈ ტრანსპორტი</a>
+            <a href="#environment">◈ გარემო</a>
+            <a href="#energy">◈ ენერგეტიკა</a>
+            <a href="#district-analysis">◈ უბნების ანალიზი</a>
+            <a href="#ai-system">◈ AI ასისტენტი</a>
+            <a href="#comparison">◈ AI ეფექტიანობა</a>
+        </nav>
+
+        <div class="system-status">
+            <span class="status-dot"></span>
+            სიმულაციის რეჟიმი
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="dashboard">
+
+        <header class="header">
+            <div>
+                <p class="subtitle">TBILISI SMART CITY CONTROL CENTER</p>
+                <h1>მომავლის თბილისის მართვის პანელი</h1>
+                <p>ქალაქის ინტელექტუალური მონიტორინგის სისტემა</p>
+             </div>
+
+             <div class="header-actions">
+              <button id="update-btn">განახლება</button>
+             <button id="auto-btn" aria-pressed="false">
+             ▶ ავტომატური რეჟიმი
+             </button>
+            </div>
+        </header>
+
+<section class="panel scenario-panel">
+
+    <div class="scenario-heading">
+        <h2>ქალაქის სიმულაციის სცენარები</h2>
+        <p id="scenario-description">
+            ქალაქის მუშაობა ჩვეულებრივ პირობებში.
+        </p>
+    </div>
+
+    <div class="scenario-buttons">
+
+        <button class="scenario-btn active"
+                data-scenario="normal">
+            ჩვეულებრივი დღე
+        </button>
+
+        <button class="scenario-btn"
+                data-scenario="rush">
+            პიკის საათი
+        </button>
+
+        <button class="scenario-btn"
+                data-scenario="night">
+            ღამის რეჟიმი
+        </button>
+
+        <button class="scenario-btn"
+                data-scenario="event">
+            დიდი ღონისძიება
+        </button>
+
+        <button class="scenario-btn"
+                data-scenario="rain">
+            ძლიერი წვიმა
+        </button>
+
+    </div>
+
+</section>
+
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <p>🚗 მოძრაობის დატვირთვა</p>
+                <h2 id="traffic-value">64%</h2>
+                <span>სიმულაციური მაჩვენებელი</span>
+            </div>
+
+            <div class="stat-card" id="environment">
+                <p>🌿 ჰაერის ხარისხი</p>
+                <h2 id="air-value">42 AQI</h2>
+                <span id="air-status">კარგი ხარისხი</span>
+            </div>
+
+            <div class="stat-card">
+                <p>⚡ სიმძლავრის მოთხოვნა</p>
+                <h2 id="energy-value">320 MW</h2>
+                <span>სიმულაციური მაჩვენებელი</span>
+            </div>
+
+            <div class="stat-card">
+                <p>📡 აქტიური სენსორები</p>
+                <h2 id="sensor-value">1,248</h2>
+                <span>IoT ინფრასტრუქტურა</span>
+            </div>
+
+        </section>
+
+        <!-- City Map -->
+        <section class="panel" id="city-map">
+            <div class="panel-header">
+                <h2>თბილისის ჭკვიანი რუკა</h2>
+                <span>2050 წლის კონცეფცია</span>
+            </div>
+
+           <div id="map" class="map-container"></div>
+
+                <div class="map-legend">
+                     <span><i class="legend-green"></i> დაბალი დატვირთვა</span>
+                    <span><i class="legend-yellow"></i> საშუალო დატვირთვა</span>
+                    <span><i class="legend-red"></i> მაღალი დატვირთვა</span>
+                </div>
+        </section>
+
+<section class="panel district-panel" id="district-analysis">
+
+    <div class="panel-header">
+
+        <h2>უბნების დეტალური ანალიზი</h2>
+
+        <select id="district-select"
+                aria-label="აირჩიეთ უბანი">
+        </select>
+
+    </div>
+
+    <div class="district-grid">
+
+        <div class="district-card">
+            <p>მოძრაობის დატვირთვა</p>
+            <h2 id="district-traffic">--%</h2>
+            <span id="district-status"></span>
+        </div>
+
+        <div class="district-card">
+            <p>ჰაერის ხარისხი</p>
+            <h2 id="district-air">-- AQI</h2>
+            <span id="district-air-status"></span>
+        </div>
+
+        <div class="district-card">
+            <p>ქალაქის მაჩვენებელთან სხვაობა</p>
+            <h2 id="district-difference">--</h2>
+            <span>პროცენტული პუნქტი</span>
+        </div>
+
+    </div>
+
+    <div class="district-recommendation">
+        <h3>AI რეკომენდაცია</h3>
+        <p id="district-recommendation">
+            აირჩიეთ მონიტორინგის ზონა.
+        </p>
+    </div>
+
+</section>
+
+
+<section class="panel ml-panel">
+
+    <div class="panel-header">
+        <h2>მოძრაობის პროგნოზირება</h2>
+        <span>Machine Learning · Linear Regression</span>
+    </div>
+
+    <div class="ml-grid">
+
+        <div class="ml-card">
+            <p>მიმდინარე დატვირთვა</p>
+            <h2 id="ml-current">--%</h2>
+            <div class="ml-progress">
+                <div id="ml-current-bar"></div>
+            </div>
+        </div>
+
+        <div class="ml-card">
+            <p>მომდევნო განახლების პროგნოზი</p>
+            <h2 id="ml-prediction">--%</h2>
+            <div class="ml-progress">
+                <div id="ml-prediction-bar"></div>
+            </div>
+        </div>
+
+        <div class="ml-card">
+            <p>ტესტირების საშუალო აბსოლუტური შეცდომა</p>
+            <h2 id="ml-mae">--</h2>
+            <span>MAE — პროცენტული პუნქტი</span>
+        </div>
+
+    </div>
+
+    <p id="ml-insight"></p>
+
+    <div class="ml-footer">
+        <p>60 სასწავლო და 20 სატესტო სიმულაციური ჩანაწერი</p>
+        <button id="ml-train-btn">მოდელის ხელახალი გაწვრთნა</button>
+    </div>
+
+</section>
+
+        <section class="dashboard-grid">
+
+            <!-- Smart Traffic -->
+            <div class="panel" id="traffic">
+                <h2>ჭკვიანი შუქნიშანი</h2>
+
+                <div class="traffic-light">
+                    <div class="light red" id="red-light"></div>
+                    <div class="light yellow" id="yellow-light"></div>
+                    <div class="light green" id="green-light"></div>
+                </div>
+
+                <p id="traffic-status">სიმულაცია გამორთულია</p>
+
+                <button id="start-traffic">
+                    სიმულაციის დაწყება
+                </button>
+            </div>
+
+            <!-- Energy -->
+            <div class="panel" id="energy">
+                <h2>ენერგიის მონიტორინგი</h2>
+
+                <canvas id="energy-chart"></canvas>
+
+                <p>ენერგიის მოთხოვნის დინამიკა</p>
+            </div>
+
+            <!-- AI Recommendations -->
+            <div class="panel" id="ai-system">
+                <h2>🤖 AI რეკომენდაციები</h2>
+
+                <div id="ai-recommendations">
+                    <p>მონაცემების ანალიზის მოლოდინში...</p>
+                </div>
+
+                <button id="analyze-btn">
+                    მონაცემების ანალიზი
+                </button>
+            </div>
+
+        </section>
+<br>
+<section class="panel comparison-panel" id="comparison">
+
+    <div class="panel-header">
+        <h2>ინტელექტუალური მართვის ეფექტიანობა</h2>
+        <span>AI Performance Analysis</span>
+    </div>
+
+    <p id="comparison-context">
+        ორი მართვის სისტემის 30-წუთიანი სიმულაცია
+    </p>
+
+    <div class="comparison-legend">
+        <span>
+            <i class="before-color"></i>
+            ტრადიციული მართვა
+        </span>
+
+        <span>
+            <i class="after-color"></i>
+            AI მხარდაჭერით
+        </span>
+    </div>
+
+    <div id="comparison-results" class="comparison-grid"></div>
+
+    <div class="comparison-summary">
+        <h3>შედეგების ანალიზი</h3>
+        <p id="comparison-summary-text"></p>
+    </div>
+
+    <button id="run-comparison">
+        სიმულაციის ჩატარება
+    </button>
+
+    <p class="comparison-note">
+        შედეგები მიღებულია სასწავლო სიმულაციით და არ წარმოადგენს
+        თბილისის რეალურ სტატისტიკას.
+    </p>
+
+</section>
+
+        <footer>
+            <p>Tbilisi 2050 — AI Smart City | სტუდენტური პროექტი</p>
+            <p>ყველა მაჩვენებელი სიმულაციურია.</p>
+        </footer>
+
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
